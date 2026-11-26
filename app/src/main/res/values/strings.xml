@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DL Savemorre AI Budget App</string>
+    <string name="app_short_name">SaveMorre</string>
+    <string name="app_description">AI-powered personal budget and expense tracker</string>
+</resources>

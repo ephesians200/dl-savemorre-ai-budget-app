@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- CAMERA / READ_MEDIA_IMAGES / READ_EXTERNAL_STORAGE were removed: nothing in the
+         app currently uses them (no receipt-photo feature is implemented), and declaring
+         dangerous permissions with no matching in-app usage is a common reason Play
+         Console flags or delays a listing. Re-add these only alongside an actual
+         camera/gallery feature. -->
+
+    <application
+        android:name=".SaveMorreApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="false"
+        android:theme="@style/Theme.SaveMorre"
+        android:hardwareAccelerated="true"
+        android:enableOnBackInvokedCallback="true"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.SaveMorre.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Needed so the CSV / Word / HTML report files ReportExporter writes to the
+             app's cache dir can be handed to other apps (Files, Gmail, WhatsApp, etc.)
+             via a content:// URI instead of an unsafe file:// URI. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.datalink.savemorre.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+</manifest>
